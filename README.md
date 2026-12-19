@@ -219,7 +219,7 @@ The screenshots below show the sign-in page, live dashboard, incident list, and 
 
 ## Deployment notes
 
-The recommended submission setup uses MongoDB Atlas for the database, Render for the API, and Vercel for the React client. The Vercel function in `client/api/` proxies `/api` requests to Render; this keeps the browser and session cookie on the same origin.
+The recommended submission setup uses MongoDB Atlas for the database, Render for the API, and Vercel for the React client. The Render Blueprint explicitly selects the free web-service plan. Free Render services can spin down when idle, so the first request after inactivity may take around a minute. The Vercel function in `client/api/` proxies `/api` requests to Render; this keeps the browser and session cookie on the same origin.
 
 ### Deploy the API and database
 
