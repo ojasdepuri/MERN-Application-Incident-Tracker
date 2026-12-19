@@ -78,6 +78,21 @@ test("forwards JSON request bodies to the API", async () => {
   assert.equal(response.status, 200);
 });
 
+test("does not forward Vercel's dynamic route parameter to the API", async () => {
+  process.env.API_ORIGIN = "https://incident-api.onrender.com";
+  let upstreamUrl;
+  globalThis.fetch = async (url) => {
+    upstreamUrl = String(url);
+    return Response.json({ success: true });
+  };
+
+  await proxy.fetch(new Request(
+    "https://incident.example/api/proxy?__api_path=incidents&path=incidents&status=open"
+  ));
+
+  assert.equal(upstreamUrl, "https://incident-api.onrender.com/api/incidents?status=open");
+});
+
 test("uses the original nested API path when Vercel retains the public URL", async () => {
   process.env.API_ORIGIN = "https://incident-api.onrender.com";
   let upstreamUrl;

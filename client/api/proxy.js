@@ -48,7 +48,9 @@ export default {
     const encodedRoutePath = routePath.split("/").map(encodeURIComponent).join("/");
     const upstreamUrl = new URL(`/api/${encodedRoutePath}`, apiOrigin.origin);
     for (const [key, value] of incomingUrl.searchParams) {
-      if (key !== "__api_path") upstreamUrl.searchParams.append(key, value);
+      if (key !== "__api_path" && key !== "path") {
+        upstreamUrl.searchParams.append(key, value);
+      }
     }
 
     const headers = new Headers();
