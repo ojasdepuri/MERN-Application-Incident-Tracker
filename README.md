@@ -24,7 +24,6 @@ Incident Tracker is a cloud-aware incident management tool for DevOps teams. It 
 - **Security and operations:** Helmet, CORS, Morgan, express-rate-limit
 - **Testing:** Jest, Supertest, mongodb-memory-server
 - **Deployment:** MongoDB Atlas, Render, Vercel
-- **AI development tool:** Code0 by Frigga (cloud-based)
 
 ## Architecture
 
@@ -69,7 +68,6 @@ For local development, the Vite client calls the Express API directly. For deplo
 ├── docs/
 │   ├── screenshots/
 │   ├── ARCHITECTURE.md
-│   ├── CODE0_LOG.md
 │   └── KNOWN_LIMITATIONS.md
 ├── .github/workflows/ci.yml
 ├── render.yaml
@@ -245,46 +243,3 @@ For local proxy validation, run `npm run test:deploy`. For production, enable At
 
 See [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md). Real-time updates, tenant isolation, and signed/deduplicated webhook delivery are not implemented.
 
-## AI Development Experience
-
-Code0 by Frigga, a cloud-based development tool, was used during this project's development. The activity entries below are intentionally blank: the developer must fill them from real Code0 usage and independently verified results. Do not invent or backfill activity. The same editable log is in [docs/CODE0_LOG.md](docs/CODE0_LOG.md).
-
-### Entry 1
-- **Date:**
-- **Task:**
-- **What I asked Code0:**
-- **How it helped:**
-- **What I independently verified:**
-- **Final outcome:**
-
-### Entry 2
-- **Date:**
-- **Task:**
-- **What I asked Code0:**
-- **How it helped:**
-- **What I independently verified:**
-- **Final outcome:**
-
-### Entry 3
-- **Date:**
-- **Task:**
-- **What I asked Code0:**
-- **How it helped:**
-- **What I independently verified:**
-- **Final outcome:**
-
-### Entry 4
-- **Date:**
-- **Task:**
-- **What I asked Code0:**
-- **How it helped:**
-- **What I independently verified:**
-- **Final outcome:**
-
-### Entry 5
-- **Date:**
-- **Task:**
-- **What I asked Code0:**
-- **How it helped:**
-- **What I independently verified:**
-- **Final outcome:**
