@@ -13,11 +13,12 @@ export default {
     }
 
     const incomingUrl = new URL(request.url);
-    if (incomingUrl.pathname !== "/api/proxy") {
-      return errorResponse(404, "API route not found.");
-    }
-
-    const routePath = incomingUrl.searchParams.get("__api_path");
+    const rewrittenPath = incomingUrl.searchParams.get("__api_path");
+    const originalPath = incomingUrl.pathname.startsWith("/api/")
+      && incomingUrl.pathname !== "/api/proxy"
+      ? incomingUrl.pathname.slice("/api/".length)
+      : null;
+    const routePath = rewrittenPath || originalPath;
     if (
       !routePath
       || routePath.startsWith("/")
