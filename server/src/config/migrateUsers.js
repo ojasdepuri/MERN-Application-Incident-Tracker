@@ -10,6 +10,15 @@ function makeUsername(user) {
 
 async function migrateUsers() {
   const collection = User.collection;
+  const [existingCollection] = await User.db.db
+    .listCollections({ name: collection.collectionName }, { nameOnly: true })
+    .toArray();
+
+  if (!existingCollection) {
+    await collection.createIndex({ username: 1 }, { unique: true, name: "username_1" });
+    return;
+  }
+
   const indexes = await collection.indexes();
   const emailIndex = indexes.find((index) => index.key && index.key.email === 1);
   if (emailIndex) await collection.dropIndex(emailIndex.name);

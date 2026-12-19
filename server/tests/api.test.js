@@ -85,6 +85,25 @@ describe("authentication", () => {
     expect(migrated.email).toBe("legacy.user@example.com");
   });
 
+  test("creates the users collection and index for a fresh database", async () => {
+    await User.collection.drop();
+    const indexesSpy = jest.spyOn(User.collection, "indexes");
+
+    try {
+      await migrateUsers();
+      expect(indexesSpy).not.toHaveBeenCalled();
+    } finally {
+      indexesSpy.mockRestore();
+    }
+
+    const indexes = await User.collection.indexes();
+    expect(indexes).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ name: "username_1", key: { username: 1 } }),
+      ])
+    );
+  });
+
   test("signs out and blocks access to private incident data", async () => {
     await api.post("/api/auth/logout").expect(200);
     await api.get("/api/auth/me").expect(401);
