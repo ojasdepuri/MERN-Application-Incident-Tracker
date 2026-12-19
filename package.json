@@ -1,0 +1,23 @@
+{
+  "name": "incident-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm:dev --prefix server\" \"npm:dev --prefix client\"",
+    "start:server": "npm start --prefix server",
+    "start:client": "npm run dev --prefix client",
+    "test": "npm test --prefix server",
+    "test:coverage": "npm run test:coverage --prefix server",
+    "test:deploy": "npm run test:deploy --prefix client",
+    "build": "npm run build --prefix client",
+    "seed": "npm run seed --prefix server",
+    "seed:demo": "npm run seed:demo --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
