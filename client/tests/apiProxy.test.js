@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
-import proxy from "../api/[...path].js";
+import proxy from "../api/proxy.js";
 
 const originalApiOrigin = process.env.API_ORIGIN;
 const originalFetch = globalThis.fetch;
@@ -21,7 +21,9 @@ test("reports a useful error when API_ORIGIN is missing", async () => {
 
 test("rejects insecure or path-qualified API origins", async () => {
   process.env.API_ORIGIN = "http://incident-api.onrender.com/api";
-  const response = await proxy.fetch(new Request("https://incident.example/api/health"));
+  const response = await proxy.fetch(new Request(
+    "https://incident.example/api/proxy?__api_path=health"
+  ));
 
   assert.equal(response.status, 500);
   assert.match((await response.json()).message, /HTTPS origin/);
@@ -41,7 +43,7 @@ test("proxies API paths, query strings, and session cookies", async () => {
   };
 
   const response = await proxy.fetch(new Request(
-    "https://incident.example/api/auth/me?refresh=1",
+    "https://incident.example/api/proxy?__api_path=auth/me&refresh=1",
     { headers: { cookie: "session=existing-token", accept: "application/json" } }
   ));
 
@@ -61,13 +63,13 @@ test("forwards JSON request bodies to the API", async () => {
   };
   const body = { username: "tester", password: "password123" };
 
-  const response = await proxy.fetch(new Request("https://incident.example/api/auth/login", {
+  const response = await proxy.fetch(new Request("https://incident.example/api/proxy?__api_path=auth/register", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
   }));
 
-  assert.equal(upstreamRequest.url, "https://incident-api.onrender.com/api/auth/login");
+  assert.equal(upstreamRequest.url, "https://incident-api.onrender.com/api/auth/register");
   assert.equal(upstreamRequest.options.method, "POST");
   assert.deepEqual(
     JSON.parse(new TextDecoder().decode(upstreamRequest.options.body)),
@@ -81,4 +83,15 @@ test("does not proxy paths outside the API", async () => {
   const response = await proxy.fetch(new Request("https://incident.example/not-api"));
 
   assert.equal(response.status, 404);
+});
+
+test("rejects unsafe or missing rewritten API paths", async () => {
+  process.env.API_ORIGIN = "https://incident-api.onrender.com";
+  const missingPath = await proxy.fetch(new Request("https://incident.example/api/proxy"));
+  const unsafePath = await proxy.fetch(new Request(
+    "https://incident.example/api/proxy?__api_path=../auth/register"
+  ));
+
+  assert.equal(missingPath.status, 404);
+  assert.equal(unsafePath.status, 404);
 });
